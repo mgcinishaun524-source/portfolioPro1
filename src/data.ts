@@ -70,7 +70,7 @@ export const projects: Project[] = [
     title: "LeNoir FOUNDATION",
     description: "A comprehensive NGO platform built to support community development initiatives, featuring donation systems, event management, and volunteer coordination tools.",
     githubUrl: "https://github.com/mgcinishaun524-source/lenoirfoundation.git",
-    demoUrl: "https://lenoirfoundation.vercel.app/",
+    demoUrl: "https://www.lenoirfoundation.com/",
     image: "https://www.lenoirfoundation.com/lenoir-logo.png"
   }
 ];
