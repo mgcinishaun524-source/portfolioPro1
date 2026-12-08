@@ -336,7 +336,6 @@ function LetterWithOutline({ letter, index, mousePosition, isDark }: LetterWithO
           }`}
           style={{
             WebkitTextStroke: `1px ${isDark ? 'rgba(74, 85, 104, 0.15)' : 'rgba(71, 85, 105, 0.4)'}`,
-            textStroke: `1px ${isDark ? 'rgba(74, 85, 104, 0.15)' : 'rgba(71, 85, 105, 0.4)'}`,
             paintOrder: 'stroke fill',
             transition: 'all 0.3s ease',
           }}
@@ -349,7 +348,6 @@ function LetterWithOutline({ letter, index, mousePosition, isDark }: LetterWithO
           className={`absolute inset-0 text-8xl md:text-[12rem] lg:text-[16rem] xl:text-[20rem] font-black select-none pointer-events-none`}
           style={{
             WebkitTextStroke: `2px ${isDark ? `rgba(96, 165, 250, ${proximity * 0.8})` : `rgba(59, 130, 246, ${proximity * 0.9})`}`,
-            textStroke: `2px ${isDark ? `rgba(96, 165, 250, ${proximity * 0.8})` : `rgba(59, 130, 246, ${proximity * 0.9})`}`,
             background: isNear && proximity > 0.5
               ? isDark
                 ? `linear-gradient(${angle}deg, rgba(96, 165, 250, ${proximity * 0.3}) 0%, rgba(59, 130, 246, ${proximity * 0.15}) 50%, transparent 100%)`

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github, Linkedin, Mail, Sun, Moon, Code, MapPin, Send } from "lucide-react";
 import { SplineScene } from "@/components/ui/splite";
@@ -15,6 +15,26 @@ import { InteractiveName } from "@/components/ui/InteractiveName";
 export default function App() {
   const [isDark, setIsDark] = useState(true);
   const toggleTheme = () => setIsDark(!isDark);
+  const contactVideoRef = useRef<HTMLVideoElement>(null);
+
+  // Only decode the contact background video while it is on screen. A 4K looping
+  // video decoding continuously drags scroll performance across the whole page.
+  useEffect(() => {
+    const video = contactVideoRef.current;
+    if (!video || typeof IntersectionObserver === "undefined") {
+      video?.play().catch(() => {});
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   // Main website content
   return (
@@ -29,8 +49,8 @@ export default function App() {
       {/* Background radial gradient */}
       <div className={`fixed inset-0 pointer-events-none z-0 transition-opacity duration-1000 ${
         isDark 
-          ? "bg-[radial-gradient(circle_at_center,_all-gradient-stops)] from-zinc-900/20 via-transparent to-transparent opacity-100" 
-          : "bg-[radial-gradient(circle_at_center,_all-gradient-stops)] from-zinc-200/40 via-transparent to-transparent opacity-100"
+          ? "bg-[radial-gradient(circle_at_center,rgba(24,24,27,0.2),transparent_70%)] opacity-100" 
+          : "bg-[radial-gradient(circle_at_center,rgba(228,228,231,0.4),transparent_70%)] opacity-100"
       }`} />
       
       {/* Navigation Bar */}
@@ -138,7 +158,7 @@ export default function App() {
             className="lg:col-span-6 relative h-[400px] sm:h-[500px] lg:h-[600px] w-full"
           >
             <Spotlight className="-top-20 left-0 md:left-20" fill={isDark ? "white" : "#94a3b8"} />
-            <SpotlightHover className={isDark ? "from-zinc-100/10 via-zinc-200/5 to-transparent" : "from-zinc-550/5 via-zinc-400/5 to-transparent"} size={380} />
+            <SpotlightHover className={isDark ? "from-zinc-100/10 via-zinc-200/5 to-transparent" : "from-zinc-500/5 via-zinc-400/5 to-transparent"} size={380} />
 
             <div className="w-full h-full absolute inset-0 rounded-2xl overflow-hidden">
               <SplineScene scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" className="w-full h-full pointer-events-auto" />
@@ -202,6 +222,7 @@ export default function App() {
                 title={project.title}
                 description={project.description}
                 image={project.image}
+                imageFit={project.imageFit}
                 githubUrl={project.githubUrl}
                 demoUrl={project.demoUrl}
                 figmaUrl={project.figmaUrl}
@@ -272,10 +293,11 @@ export default function App() {
         {/* Video Background */}
         <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
           <video
-            autoPlay
+            ref={contactVideoRef}
             loop
             muted
             playsInline
+            preload="none"
             className="absolute inset-0 w-full h-full object-cover"
             style={{
               opacity: isDark ? 0.25 : 0.15,
@@ -362,23 +384,8 @@ export default function App() {
 
       {/* Footer */}
       <footer className={`relative py-12 px-6 border-t z-10 overflow-hidden ${isDark ? 'border-zinc-800' : 'border-zinc-200'}`}>
-        {/* Video Background */}
+        {/* Background overlay */}
         <div className="absolute inset-0 w-full h-full overflow-hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{
-              opacity: isDark ? 0.15 : 0.1,
-              mixBlendMode: isDark ? 'screen' : 'multiply',
-            }}
-          >
-            <source src="/PixVerse_V6_Image_Text_540P_30Second_Video_Pro (1).mp4" type="video/mp4" />
-            {/* Fallback background */}
-          </video>
-          {/* Gradient overlay */}
           <div 
             className={`absolute inset-0 ${
               isDark 

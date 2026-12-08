@@ -6,6 +6,7 @@ interface ProjectCardProps {
   title: string;
   description: string;
   image: string;
+  imageFit?: 'cover' | 'contain';
   githubUrl?: string;
   demoUrl?: string;
   figmaUrl?: string;
@@ -13,7 +14,7 @@ interface ProjectCardProps {
   index: number;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, image, githubUrl, demoUrl, figmaUrl, isDark, index }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, image, imageFit = 'cover', githubUrl, demoUrl, figmaUrl, isDark, index }) => {
   if (!title) return null;
 
   return (
@@ -26,14 +27,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, im
         isDark 
           ? 'border-white/10 bg-white/5 hover:bg-white/10 hover:shadow-[0_0_40px_rgba(255,255,255,0.05)]' 
           : 'border-zinc-200 bg-white/50 hover:bg-white hover:shadow-xl'
-      } backdrop-blur-sm`}
+      }`}
     >
       <div className="relative aspect-[4/3] overflow-hidden shrink-0">
         <div className="absolute inset-0 bg-zinc-900/20 mix-blend-overlay z-10 group-hover:bg-transparent transition-colors duration-500" />
         <img 
           src={image} 
           alt={title} 
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          loading="lazy"
+          decoding="async"
+          className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${
+            imageFit === 'contain' ? 'object-contain p-6' : 'object-cover'
+          }`}
         />
       </div>
       

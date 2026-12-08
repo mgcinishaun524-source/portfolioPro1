@@ -1,6 +1,6 @@
 {
-  "name": "Interactive 3D Hero Section",
-  "description": "A highly-polished landing hero page featuring responsive Spline 3D scenes, dual custom spotlights, andSpace Grotesk display typography.",
+  "name": "Mgcini Shaun Moyo — Portfolio",
+  "description": "Portfolio landing page for Mgcini Shaun Moyo: 3D Spline hero, selected projects, skills, experience, and contact. Built with Vite, React, TypeScript and Tailwind CSS.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

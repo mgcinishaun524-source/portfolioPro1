@@ -1,18 +1,35 @@
-export const projects = [
+export interface Project {
+  title: string;
+  description: string;
+  image: string;
+  imageFit?: "cover" | "contain";
+  githubUrl?: string;
+  demoUrl?: string;
+  figmaUrl?: string;
+}
+
+export const projects: Project[] = [
   {
-    title: "DEVFLOW AI",
-    description: "A high-performance neural command center for software engineers. Features dark syntax AI, lightning-fast execution Kanban, source telemetry, and terminal sandboxing. Built for peak engineering velocity. [Work in Progress]",
-    githubUrl: "https://github.com/mgcinishaun524-source/DevFlowAi.git",
-    demoUrl: "https://dev-flow-ai-liard.vercel.app/",
-    image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=800&auto=format&fit=crop",
-    status: "wip"
+    title: "GMA AI-POWERED QUIZ SYSTEM",
+    description: "Designed and developed an AI-powered educational assessment platform for Growing Minds Academy. The system enables teachers to generate assessments using AI, manage learners and conduct digital examinations. It features role-based access, learner PIN authentication, offline-first functionality and data synchronisation, ensuring assessments remain accessible even with limited internet connectivity. Technologies: React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Supabase, PostgreSQL, Gemini AI and IndexedDB.",
+    githubUrl: "https://github.com/mgcinishaun524-source/GMA_Quiz_Offline_Online_Support.git",
+    demoUrl: "https://gma-quiz-offline-online-support.vercel.app/",
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop"
   },
   {
-    title: "AGRILINK",
-    description: "A full-stack agricultural marketplace built with React, Node.js, and PostgreSQL, featuring real-time consumer-to-producer messaging and secure payment gateways.",
-    githubUrl: "https://github.com/mgcinishaun524-source",
-    demoUrl: "https://mgcinishaunportfolio.netlify.app/#",
-    image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=800&auto=format&fit=crop"
+    title: "TRANSCEND TOURS — TOURISM MARKETPLACE",
+    description: "Designed and developed a tourism marketplace connecting travellers with tourism service providers, focusing on Victoria Falls and surrounding destinations. The platform supports supplier registration, listing management, curated experiences and dynamic catalogue integration. Its architecture follows a commission-based marketplace model, incorporating payment processing and supplier settlement workflows. Technologies: React, TypeScript, Node.js, Supabase, PostgreSQL and modern web technologies.",
+    githubUrl: "https://github.com/mgcinishaun524-source/tourwebsite.git",
+    demoUrl: "https://tourwebsite-beta.vercel.app/",
+    image: "https://tourwebsite-beta.vercel.app/assets/images/dest_livingstone_island_1795523625695.jpg"
+  },
+  {
+    title: "GROWING MINDS ACADEMY WEBSITE — AUDIT & IMPROVEMENT",
+    description: "Conducted a comprehensive technical audit and improvement of the Growing Minds Academy website. Identified and corrected unsupported content, improved information accuracy and addressed SEO considerations. Completed technical verification through linting, production builds and SEO testing, supported by formal documentation. Technologies: Web development, SEO, technical auditing, quality assurance and documentation.",
+    githubUrl: "https://github.com/mgcinishaun524-source/growingmindsacademy.git",
+    demoUrl: "https://growingmindsacademy.vercel.app/",
+    image: "https://growingmindsacademy.vercel.app/src/assets/images/brand_logo.png",
+    imageFit: "contain"
   },
   {
     title: "CRYPTOORG",
@@ -36,24 +53,11 @@ export const projects = [
     image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800&auto=format&fit=crop"
   },
   {
-    title: "KINGS PHARMACY",
-    description: "Community pharmacy website for Zimbabwe featuring prescription fulfillment services, product listings, health consultations, and mobile-responsive design with React and modern web technologies.",
-    githubUrl: "https://github.com/mgcinishaun524-source/kingspharmacyy.git",
-    demoUrl: "https://kingspharmacyy.vercel.app/",
-    image: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?q=80&w=800&auto=format&fit=crop"
-  },
-  {
     title: "ADOBE REBUILD",
     description: "A comprehensive rebuild of Adobe's web presence with enhanced features, modern TypeScript architecture, optimized performance, and improved user experience. Showcases cutting-edge web development best practices.",
     githubUrl: "https://github.com/mgcinishaun524-source/AdobeFinal.git",
     demoUrl: "https://adobe-final-olive.vercel.app/",
     image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop"
-  },
-  {
-    title: "FOOD APP DESIGN",
-    description: "A modern culinary UI/UX exploration designed in Figma, focusing on accessibility, user flow optimization, and responsive design principles.",
-    figmaUrl: "https://www.figma.com/design/HKmkYkYbaUjx9XLJpXloHF/Food-app-Design?node-id=0-1&t=aDMKgeSkswEyRxFd-1",
-    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop"
   },
   {
     title: "BRAINWAVE SAAS",
@@ -63,24 +67,11 @@ export const projects = [
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop"
   },
   {
-    title: "MARKET PLACE",
-    description: "A digital commerce architecture built to handle concurrent user sessions, utilizing RESTful APIs and a scalable relational database backend.",
-    githubUrl: "https://github.com/mgcinishaun524-source/Market_Place.git",
-    demoUrl: "https://github.com/mgcinishaun524-source/Market_Place.git",
-    image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=800&auto=format&fit=crop"
-  },
-  {
     title: "LeNoir FOUNDATION",
     description: "A comprehensive NGO platform built to support community development initiatives, featuring donation systems, event management, and volunteer coordination tools.",
     githubUrl: "https://github.com/mgcinishaun524-source/lenoirfoundation.git",
     demoUrl: "https://lenoirfoundation.vercel.app/",
     image: "https://www.lenoirfoundation.com/lenoir-logo.png"
-  },
-  {
-    title: "VALZ COSMETICS",
-    description: "A premium cosmetics e-commerce website featuring product showcases, shopping cart functionality, and a modern aesthetic design tailored for beauty brands.",
-    demoUrl: "https://valzcosmetic.netlify.app/",
-    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=800&auto=format&fit=crop"
   }
 ];
 
@@ -147,4 +138,4 @@ export const testimonials = [
   }
 ];
 
-export const profileImage = "https://media.licdn.com/dms/image/v2/D4D03AQGXx2uahB_GbQ/profile-displayphoto-crop_800_800/B4DZ.ZXOTAK0AM-/0/1784984430823?e=1790208000&v=beta&t=sXlc9OFkX70Ky16XvUh5RcSHOI-n0n8fZeEqPJHppAk";
+export const profileImage = "/profile.png";
