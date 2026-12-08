@@ -360,6 +360,8 @@ export default function App() {
             className={`p-8 md:p-12 rounded-3xl border ${isDark ? 'bg-white/5 border-white/10 backdrop-blur-md' : 'bg-white border-zinc-200 shadow-xl'}`}
           >
             <form className="space-y-8" action="https://formsubmit.co/mgcinishaun524@gmail.com" method="POST">
+              {/* Honeypot: bots auto-fill hidden fields; FormSubmit silently drops any submission where this is set. */}
+              <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="space-y-3">
                   <label className={`text-[9px] font-bold uppercase tracking-[0.3em] ${isDark ? 'text-zinc-500' : 'text-zinc-400'}`}>Name</label>
